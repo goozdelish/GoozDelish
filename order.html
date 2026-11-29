@@ -39,24 +39,13 @@
     #successMessage{background:#eef9ef;color:#315f37}
     #errorMessage{background:#fff0f0;color:#a33}
     .instagram{color:#cf6482;font-weight:700}
-    .summary-card{background:#fff;border:1px solid #eadbd4;border-radius:14px;padding:16px 18px;margin:18px auto 6px;max-width:560px;text-align:left}
-    .summary-title{font-weight:700;color:#a74d67;font-size:17px;margin-bottom:8px;text-align:center}
-    .summary-row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid #f3e7e1;font-size:15px}
-    .summary-row:last-child{border-bottom:0}
-    .summary-row .k{color:#846861}
-    .summary-row .v{font-weight:700;text-align:right}
-    .share-btn{display:block;width:100%;margin-top:10px;padding:14px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;text-align:center;border:0}
-    .share-ig{background:#cf6482;color:#fff}
-    .share-ig2{background:#fff;color:#a74d67;border:2px solid #cf6482}
-    .share-small{background:#f3e7e1;color:#563b35;font-size:14px;padding:12px}
-    .share-note{display:none;margin-top:10px;font-size:14px;color:#315f37}
     @media(max-width:850px){.nav{align-items:flex-start;padding:14px 0;flex-direction:column}}
   </style>
 </head>
 <body>
 <nav><div class="wrap nav">
 <a class="brand" href="index.html"><img src="goozdelish-cat.png" alt="GoozDelish logo" onerror="this.style.display='none'"><span class="brand-name">GoozDelish</span></a>
-<div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a><a href="cake-size.html">Cake Size</a><a href="client-share.html">Client Share</a><a class="btn" href="order.html">Order Now</a></div>
+<div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="signature-cakes.html">Signature Cakes</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a><a href="cake-size.html">Cake Size</a><a href="client-share.html">Client Share</a><a class="btn" href="order.html">Order Now</a></div>
 </div></nav>
 
   <main class="container">
@@ -64,6 +53,8 @@
     <p class="intro">Please complete the form below. Your order is confirmed only after receiving your quote and 50% deposit.</p>
 
     <div class="alert" role="note"><strong>Please book ahead:</strong> Orders should be booked at least 10 days in advance whenever possible, so there is enough time to plan and prepare your cake. You can still complete and submit this form for any date — this is just a friendly notice, and we will confirm availability with your quote.</div>
+
+    <div class="alert" role="note"><strong>⚠️ Food Allergy Alert:</strong> Please let us know about any food allergies before ordering. Our cakes are made in a home kitchen that also handles wheat, milk, eggs, peanuts, tree nuts and soy, so while we take every care, we cannot guarantee any cake is 100% allergen-free.</div>
 
     <div class="form-card">
       <form id="orderForm">
@@ -150,20 +141,7 @@
 
       <div id="successMessage">
         <strong>Thank you for placing your order with us! 💕</strong><br><br>
-        Kindly message us back for your quote. A <strong>50% deposit</strong> is required for order confirmation.
-        <div class="summary-card" id="summaryCard">
-          <div class="summary-title">Your Order Summary</div>
-          <div id="summaryRows"></div>
-        </div>
-        <p style="margin:14px 0 2px"><strong>Keep a copy — send this summary to us on Instagram:</strong></p>
-        <button type="button" class="share-btn share-ig" id="igCakeBtn">Send this summary — @GoozDelish (Cakes)</button>
-        <button type="button" class="share-btn share-ig2" id="igFavoursBtn">Send this summary — @hamprify (Party Favours)</button>
-        <div style="display:flex;gap:8px">
-          <button type="button" class="share-btn share-small" id="copySummaryBtn" style="flex:1">Copy summary</button>
-          <button type="button" class="share-btn share-small" id="downloadSummaryBtn" style="flex:1">Download summary</button>
-        </div>
-        <div class="share-note" id="shareNote">Your summary is copied ✔ Just paste it in the Instagram chat that opens.</div>
-        <br>
+        Kindly message us back for your quote. A <strong>50% deposit</strong> is required for order confirmation.<br><br>
         Do follow our page:<br>
         <a class="instagram" href="https://www.instagram.com/goozdelish?igsh=cDJncnc3cDY1NXls&utm_source=qr" target="_blank" rel="noopener">@goozdelish</a><br><br>
         🎉 <strong>Planning the whole party?</strong> We've got the rest covered too — custom theme party favours, table cutouts &amp; easel rentals!<br>
@@ -252,8 +230,6 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
       body:JSON.stringify(orderData)
     });
 
-    buildOrderSummary(orderData, standardFlavours.concat(premiumFlavours).join(", "));
-
     document.getElementById("orderForm").reset();
     document.getElementById("orderForm").style.display = "none";
     successMessage.style.display = "block";
@@ -264,103 +240,6 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
     submitButton.disabled = false;
     submitButton.textContent = "Submit Order";
   }
-});
-
-let lastSummaryText = "";
-
-function formatPickup(dateStr, timeStr){
-  const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  let datePart = dateStr || "";
-  if (dateStr) {
-    const p = dateStr.split("-");
-    const dt = new Date(+p[0], +p[1] - 1, +p[2]);
-    datePart = days[dt.getDay()].slice(0,3) + ", " + months[dt.getMonth()] + " " + dt.getDate() + ", " + dt.getFullYear();
-  }
-  let timePart = timeStr || "";
-  if (timeStr) {
-    const t = timeStr.split(":");
-    let h = +t[0];
-    const ap = h >= 12 ? "PM" : "AM";
-    h = h % 12 || 12;
-    timePart = h + ":" + t[1] + " " + ap;
-  }
-  return datePart + " — " + timePart;
-}
-
-function buildOrderSummary(d, flavoursText){
-  const rows = [
-    ["Pickup", formatPickup(d.pickupDate, d.pickupTime)],
-    ["Customer", d.name],
-    ["Contact", d.contact],
-    ["Servings", d.servingsCount],
-    ["Flavour", flavoursText],
-    ["Preference", (d.preferences || []).join(", ")]
-  ];
-  if (d.cakeMessage) rows.push(["On the cake", d.cakeMessage]);
-  if (d.additionalInformation) rows.push(["Notes", d.additionalInformation]);
-
-  const wrap = document.getElementById("summaryRows");
-  wrap.innerHTML = "";
-  rows.forEach(function(r){
-    const row = document.createElement("div");
-    row.className = "summary-row";
-    const k = document.createElement("span"); k.className = "k"; k.textContent = r[0];
-    const v = document.createElement("span"); v.className = "v"; v.textContent = r[1];
-    row.appendChild(k); row.appendChild(v);
-    wrap.appendChild(row);
-  });
-
-  lastSummaryText = "My GoozDelish Order Summary\n" + rows.map(function(r){ return r[0] + ": " + r[1]; }).join("\n");
-}
-
-async function copySummaryText(){
-  if (!lastSummaryText) return;
-  try {
-    await navigator.clipboard.writeText(lastSummaryText);
-  } catch(e) {
-    const ta = document.createElement("textarea");
-    ta.value = lastSummaryText;
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); } catch(_){}
-    ta.remove();
-  }
-}
-
-document.getElementById("igCakeBtn").addEventListener("click", async function(){
-  await copySummaryText();
-  const note = document.getElementById("shareNote");
-  note.textContent = "Your summary is copied ✔ Just paste it in the Instagram chat that opens.";
-  note.style.display = "block";
-  window.open("https://ig.me/m/goozdelish", "_blank");
-});
-
-document.getElementById("igFavoursBtn").addEventListener("click", async function(){
-  await copySummaryText();
-  const note = document.getElementById("shareNote");
-  note.textContent = "Your summary is copied ✔ Just paste it in the Instagram chat that opens.";
-  note.style.display = "block";
-  window.open("https://ig.me/m/hamprify", "_blank");
-});
-
-document.getElementById("copySummaryBtn").addEventListener("click", async function(){
-  await copySummaryText();
-  const note = document.getElementById("shareNote");
-  note.textContent = "Summary copied ✔ You can paste it anywhere.";
-  note.style.display = "block";
-});
-
-document.getElementById("downloadSummaryBtn").addEventListener("click", function(){
-  if (!lastSummaryText) return;
-  const blob = new Blob([lastSummaryText], {type:"text/plain"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "GoozDelish-Order-Summary.txt";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
 });
 
 function fileToBase64(file){
