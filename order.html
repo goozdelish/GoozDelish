@@ -163,14 +163,12 @@
           <div class="summary-title">Your Order Summary</div>
           <div id="summaryRows"></div>
         </div>
-        <p style="margin:14px 0 2px"><strong>Keep a copy — send this summary to us on Instagram:</strong></p>
-        <button type="button" class="share-btn share-ig" id="igCakeBtn">Send this summary — @GoozDelish (Cakes)</button>
-        <button type="button" class="share-btn share-ig2" id="igFavoursBtn">Send this summary — @hamprify (Party Favours)</button>
+        <p style="margin:14px 0 2px"><strong>Keep a copy of your order summary:</strong></p>
         <div style="display:flex;gap:8px">
           <button type="button" class="share-btn share-small" id="copySummaryBtn" style="flex:1">Copy summary</button>
           <button type="button" class="share-btn share-small" id="downloadSummaryBtn" style="flex:1">Download summary</button>
         </div>
-        <div class="share-note" id="shareNote">Your summary is copied ✔ Just paste it in the Instagram chat that opens.</div>
+        <div class="share-note" id="shareNote">Summary copied ✔ You can paste it anywhere.</div>
         <br>
         Do follow our page:<br>
         <a class="instagram" href="https://www.instagram.com/goozdelish?igsh=cDJncnc3cDY1NXls&utm_source=qr" target="_blank" rel="noopener">@goozdelish</a><br><br>
@@ -335,22 +333,6 @@ async function copySummaryText(){
     ta.remove();
   }
 }
-
-document.getElementById("igCakeBtn").addEventListener("click", async function(){
-  await copySummaryText();
-  const note = document.getElementById("shareNote");
-  note.textContent = "Your summary is copied ✔ Just paste it in the Instagram chat that opens.";
-  note.style.display = "block";
-  window.open("https://ig.me/m/goozdelish", "_blank");
-});
-
-document.getElementById("igFavoursBtn").addEventListener("click", async function(){
-  await copySummaryText();
-  const note = document.getElementById("shareNote");
-  note.textContent = "Your summary is copied ✔ Just paste it in the Instagram chat that opens.";
-  note.style.display = "block";
-  window.open("https://ig.me/m/hamprify", "_blank");
-});
 
 document.getElementById("copySummaryBtn").addEventListener("click", async function(){
   await copySummaryText();
